@@ -1769,7 +1769,7 @@ const App: React.FC = () => {
     addLog(`💭 [이유] ${sharedReasoning}`);
 
     if (!process.env.API_KEY) {
-       alert("API Key가 설정되지 않았습니다. Vercel 환경변수에 VITE_GEMINI_API_KEY를 설정해주세요.");
+       alert("AI 기능이 비활성화되어 있습니다. (API 키를 브라우저에 넣지 않도록 변경됨 — 서버 프록시 구성 필요)");
        setIsAiProcessing(false);
        return;
     }
