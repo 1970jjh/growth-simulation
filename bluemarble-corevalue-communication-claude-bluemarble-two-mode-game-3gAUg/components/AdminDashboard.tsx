@@ -499,7 +499,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setIsGenerating(true);
 
     try {
-      const apiKey = (import.meta as any).env?.VITE_GEMINI_API_KEY || process.env.API_KEY || '';
+      // 보안: VITE_GEMINI_API_KEY 는 브라우저 번들에 노출되므로 사용하지 않습니다.
+      const apiKey = process.env.API_KEY || '';
 
       if (!apiKey) {
         // API 키가 없으면 샘플 데이터로 대체

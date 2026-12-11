@@ -6,7 +6,8 @@ import { getStorage } from 'firebase/storage';
 
 // Firebase 설정
 const firebaseConfig = {
-  apiKey: "AIzaSyDq7NDhDuVuEz2P6-pfHcpICwIHmzWg0eQ",
+  // 키를 저장소에 직접 적지 않습니다. Vercel 환경변수 VITE_FIREBASE_API_KEY 에 등록하세요.
+  apiKey: (import.meta as any).env.VITE_FIREBASE_API_KEY || '',
   authDomain: "growth-simulation.firebaseapp.com",
   projectId: "growth-simulation",
   storageBucket: "growth-simulation.firebasestorage.app",

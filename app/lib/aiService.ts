@@ -1,8 +1,9 @@
 // AI 평가 서비스 (Google Gemini API 사용)
 import { GameCard, TeamAnswer, AIEvaluationResult } from '../types';
 
-// Gemini API 키 (실제 배포 시에는 환경변수로 관리)
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
+// 보안: VITE_ 로 시작하는 환경변수는 브라우저 번들에 그대로 노출되므로 Gemini 키에 쓰지 않습니다.
+// AI 평가를 다시 켜려면 서버 함수(프록시)에서만 GEMINI_API_KEY 를 읽도록 구성하세요. (키가 없으면 아래 기본 평가 로직이 동작합니다)
+const GEMINI_API_KEY: string = '';
 const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent';
 
 interface GeminiResponse {
